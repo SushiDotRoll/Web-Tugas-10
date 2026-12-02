@@ -1,0 +1,20 @@
+// Generator Prisma Client
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Koneksi ke PostgreSQL
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Model mahasiswa
+model Student {
+  id    String @id @default(uuid())
+  name  String
+  email String
+  major String
+
+  @@map("students")
+}
